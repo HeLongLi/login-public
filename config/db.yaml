@@ -1,0 +1,10 @@
+﻿# mysql 节点下保存的是本项目测试结果库的连接配置。
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: "123456"
+  # 项目会自动在这个库下创建 test_run / test_result 两张表。
+  database: api_test_demo
+  charset: utf8mb4
+  connect_timeout: 5

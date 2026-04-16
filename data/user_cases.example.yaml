@@ -1,0 +1,62 @@
+# ReqRes public user query demo cases.
+- case_id: USER_001
+  title: Query single user succeeds for an existing id
+  api_name: reqres_user
+  enabled: true
+  tags: [smoke, user, positive]
+  request:
+    method: GET
+    base_url_key: api
+    path: /api/users/2
+    headers:
+      x-api-key: "use your own key here"
+  expected:
+    status_code: 200
+    body_rules:
+      - path: data.id
+        op: eq
+        expected: 2
+      - path: data.email
+        op: contains
+        expected: reqres.in
+      - path: data.first_name
+        op: exists
+
+- case_id: USER_002
+  title: Query user list succeeds for page 1
+  api_name: reqres_user
+  enabled: true
+  tags: [user, list, positive]
+  request:
+    method: GET
+    base_url_key: api
+    path: /api/users
+    headers:
+      x-api-key: "use your own key here"
+    params:
+      page: 1
+  expected:
+    status_code: 200
+    body_rules:
+      - path: page
+        op: eq
+        expected: 1
+      - path: data.0.id
+        op: exists
+      - path: data.0.email
+        op: contains
+        expected: reqres.in
+
+- case_id: USER_003
+  title: Query single user returns 404 for a missing id
+  api_name: reqres_user
+  enabled: true
+  tags: [user, negative]
+  request:
+    method: GET
+    base_url_key: api
+    path: /api/users/23
+    headers:
+      x-api-key: "use your own key here"
+  expected:
+    status_code: 404

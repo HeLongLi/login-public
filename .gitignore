@@ -1,0 +1,47 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+reports/
+.pytest_cache/
+
+# Python cache / tooling
+*.pyo
+*.pyd
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment / local config
+.env
+.env.*
+.python-version
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local temp / debug
+*.log
+READSELF.md
+学习笔记_2026-04-13.md
+学习笔记_2026-04-14.md
+总学习笔记.md
+#data files
+data/login_cases.yaml
+data/session_cases.yaml
+data/user_cases.yaml

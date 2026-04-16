@@ -1,0 +1,82 @@
+# 这组用例专门测试公开登录接口 reqres /api/login。
+- case_id: LOGIN_001
+  title: Login succeeds with valid demo credentials
+  api_name: reqres_login
+  enabled: true
+  tags: [smoke, login, positive]
+  request:
+    method: POST
+    base_url_key: api
+    path: /api/login
+    headers:
+      # 为了让学习和抓包更直观，这里直接写当前演示环境使用的 key。
+      x-api-key: "use your own key here"
+    json:
+      email: "eve.holt@reqres.in"
+      password: "cityslicka"
+  expected:
+    status_code: 200
+    # reqres 登录接口并不依赖 cookie，所以这里预期 false。
+    cookies_present: false
+    body_rules:
+      - path: token
+        op: exists
+  # follow_up 用来演示“登录后继续调用其他接口”的链路。
+  follow_up:
+    title: Query public user profile after login request
+    method: GET
+    base_url_key: api
+    path: /api/users/2
+    headers:
+      x-api-key: "use your own key here"
+    expected:
+      status_code: 200
+      body_rules:
+        - path: data.id
+          op: eq
+          expected: 2
+        - path: data.email
+          op: contains
+          expected: reqres.in
+
+# 稳定负例：少传 email，接口应返回 400。
+- case_id: LOGIN_002
+  title: Login fails when email is missing
+  api_name: reqres_login
+  enabled: true
+  tags: [login, negative]
+  request:
+    method: POST
+    base_url_key: api
+    path: /api/login
+    headers:
+      x-api-key: "use your own key here"
+    json:
+      password: "cityslicka"
+  expected:
+    status_code: 400
+    body_rules:
+      - path: error
+        op: contains
+        expected: Missing email or username
+
+# 稳定负例：少传 password，接口应返回 400。
+- case_id: LOGIN_003
+  title: Login fails when password is missing
+  api_name: reqres_login
+  enabled: true
+  tags: [login, negative, boundary]
+  request:
+    method: POST
+    base_url_key: api
+    path: /api/login
+    headers:
+      x-api-key: "use your own key here"
+    json:
+      email: "eve.holt@reqres.in"
+  expected:
+    status_code: 400
+    body_rules:
+      - path: error
+        op: contains
+        expected: Missing password

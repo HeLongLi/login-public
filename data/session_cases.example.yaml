@@ -1,0 +1,26 @@
+# 这组用例专门演示 requests.Session() 的 cookie 保持能力。
+- case_id: SESSION_001
+  title: Same session keeps cookie after set-cookie request
+  api_name: httpbin_session
+  enabled: true
+  tags: [smoke, session, cookie]
+  request:
+    method: GET
+    base_url_key: session
+    path: /cookies/set/project/demo-session
+    # 这里故意不跟随重定向，便于先断言 302 和 cookie 已写入。
+    allow_redirects: false
+  expected:
+    status_code: 302
+    cookies_present: true
+  follow_up:
+    title: Read cookies from the same session
+    method: GET
+    base_url_key: session
+    path: /cookies
+    expected:
+      status_code: 200
+      body_rules:
+        - path: cookies.project
+          op: eq
+          expected: demo-session
